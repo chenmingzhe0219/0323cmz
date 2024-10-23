@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BotLlmConfigMapper">
+
+    <resultMap type="BotLlmConfig" id="BotLlmConfigResult">
+        <result property="llmId"    column="llm_id"    />
+        <result property="llmCode"    column="llm_code"    />
+        <result property="llmName"    column="llm_name"    />
+        <result property="llmNote"    column="llm_note"    />
+        <result property="llmUrl"    column="llm_url"    />
+        <result property="llmToken"    column="llm_token"    />
+        <result property="llmModel"    column="llm_model"    />
+        <result property="llmConfig"    column="llm_config"    />
+        <result property="promptType"    column="prompt_type"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectBotLlmConfigVo">
+        select llm_id, llm_code, llm_name, llm_note, llm_url, llm_token, llm_model, llm_config, prompt_type, del_flag, create_by, create_time, update_by, update_time from bot_llm_config
+    </sql>
+
+    <select id="selectBotLlmConfigList" parameterType="BotLlmConfig" resultMap="BotLlmConfigResult">
+        <include refid="selectBotLlmConfigVo"/>
+        <where>
+            <if test="botLlmConfig.llmCode != null  and botLlmConfig.llmCode != ''"> and llm_code = #{botLlmConfig.llmCode}</if>
+            <if test="botLlmConfig.llmName != null  and botLlmConfig.llmName != ''"> and llm_name like concat('%', #{botLlmConfig.llmName}, '%')</if>
+            <if test="botLlmConfig.llmUrl != null  and botLlmConfig.llmUrl != ''"> and llm_url like concat('%', #{botLlmConfig.llmUrl}, '%')</if>
+            <if test="botLlmConfig.llmModel != null  and botLlmConfig.llmModel != ''"> and llm_model like concat('%', #{botLlmConfig.llmModel}, '%')</if>
+            <if test="botLlmConfig.promptType != null  and botLlmConfig.promptType != ''"> and prompt_type = #{botLlmConfig.promptType}</if>
+            <if test="botLlmConfig.params.beginUpdateTime != null and botLlmConfig.params.beginUpdateTime != '' and botLlmConfig.params.endUpdateTime != null and botLlmConfig.params.endUpdateTime != ''"> and update_time between #botLlmConfig.beginUpdateTime} and #{$className.params.endUpdateTime}</if>
+        </where>
+    </select>
+
+    <select id="selectBotLlmConfigByLlmId" parameterType="Long" resultMap="BotLlmConfigResult">
+        <include refid="selectBotLlmConfigVo"/>
+        where llm_id = #{llmId}
+    </select>
+
+    <insert id="insertBotLlmConfig" parameterType="BotLlmConfig">
+        insert into bot_llm_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="llmId != null">llm_id,</if>
+            <if test="llmCode != null">llm_code,</if>
+            <if test="llmName != null">llm_name,</if>
+            <if test="llmNote != null">llm_note,</if>
+            <if test="llmUrl != null">llm_url,</if>
+            <if test="llmToken != null">llm_token,</if>
+            <if test="llmModel != null">llm_model,</if>
+            <if test="llmConfig != null">llm_config,</if>
+            <if test="promptType != null">prompt_type,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="llmId != null">#{llmId},</if>
+            <if test="llmCode != null">#{llmCode},</if>
+            <if test="llmName != null">#{llmName},</if>
+            <if test="llmNote != null">#{llmNote},</if>
+            <if test="llmUrl != null">#{llmUrl},</if>
+            <if test="llmToken != null">#{llmToken},</if>
+            <if test="llmModel != null">#{llmModel},</if>
+            <if test="llmConfig != null">#{llmConfig},</if>
+            <if test="promptType != null">#{promptType},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBotLlmConfig" parameterType="BotLlmConfig">
+        update bot_llm_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="llmCode != null">llm_code = #{llmCode},</if>
+            <if test="llmName != null">llm_name = #{llmName},</if>
+            <if test="llmNote != null">llm_note = #{llmNote},</if>
+            <if test="llmUrl != null">llm_url = #{llmUrl},</if>
+            <if test="llmToken != null">llm_token = #{llmToken},</if>
+            <if test="llmModel != null">llm_model = #{llmModel},</if>
+            <if test="llmConfig != null">llm_config = #{llmConfig},</if>
+            <if test="promptType != null">prompt_type = #{promptType},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where llm_id = #{llmId}
+    </update>
+
+    <delete id="deleteBotLlmConfigByLlmId" parameterType="Long">
+        delete from bot_llm_config where llm_id = #{llmId}
+    </delete>
+
+    <delete id="deleteBotLlmConfigByLlmIds" parameterType="String">
+        delete from bot_llm_config where llm_id in
+        <foreach item="llmId" collection="array" open="(" separator="," close=")">
+            #{llmId}
+        </foreach>
+    </delete>
+</mapper>
