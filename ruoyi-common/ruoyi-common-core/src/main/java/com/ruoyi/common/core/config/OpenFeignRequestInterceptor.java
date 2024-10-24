@@ -7,10 +7,10 @@ import org.springframework.stereotype.Component;
 import org.slf4j.MDC;
 
 /**
- * Copyright (c) 2024, Knowdee
+ * Copyright (c) 2024, gitee
  * All rights reserved.
  *
- * @author qiupt@knowdee.com
+ * @author qiupt@gitee.com
  * @description 配置OpenFeign透传traceId
  * @date 2024/10/22 16:19
  **/

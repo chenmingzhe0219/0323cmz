@@ -27,7 +27,7 @@ import com.ruoyi.common.core.web.page.TableDataInfo;
 /**
  * 大模型基础配置Controller
  *
- * @author knowdee
+ * @author gitee
  * @date 2024-10-23
  */
 @RestController

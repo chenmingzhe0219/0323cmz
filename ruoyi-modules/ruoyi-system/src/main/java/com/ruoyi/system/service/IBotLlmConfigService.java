@@ -7,7 +7,7 @@ import com.ruoyi.system.domain.BotLlmConfig;
 /**
  * 大模型基础配置Service接口
  *
- * @author knowdee
+ * @author gitee
  * @date 2024-10-23
  */
 public interface IBotLlmConfigService

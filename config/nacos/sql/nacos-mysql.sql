@@ -49,7 +49,7 @@ CREATE TABLE `gen_table`  (
 -- ----------------------------
 -- Records of gen_table
 -- ----------------------------
-INSERT INTO `gen_table` VALUES (1848276607143219202, 'sys_notice', '通知公告表', NULL, NULL, 'SysNotice', 'crud', '', 'com.ruoyi.system', 'system', 'notice', '通知公告', 'knowdee', '0', '/', NULL, 'admin', '2024-10-21 07:36:10', '', '2024-10-16 11:07:23', NULL);
+INSERT INTO `gen_table` VALUES (1848276607143219202, 'sys_notice', '通知公告表', NULL, NULL, 'SysNotice', 'crud', '', 'com.ruoyi.system', 'system', 'notice', '通知公告', 'gitee', '0', '/', NULL, 'admin', '2024-10-21 07:36:10', '', '2024-10-16 11:07:23', NULL);
 
 -- ----------------------------
 -- Table structure for gen_table_column

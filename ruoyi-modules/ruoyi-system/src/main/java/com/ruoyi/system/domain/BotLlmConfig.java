@@ -9,7 +9,7 @@ import com.ruoyi.common.core.web.domain.BaseEntity;
 /**
  * 大模型基础配置对象 bot_llm_config
  *
- * @author knowdee
+ * @author gitee
  * @date 2024-10-23
  */
 public class BotLlmConfig extends BaseEntity

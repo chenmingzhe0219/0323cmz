@@ -8,10 +8,10 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 import java.io.IOException;
 
 /**
- * Copyright (c) 2023, Knowdee
+ * Copyright (c) 2023, gitee
  * All rights reserved.
  *
- * @author qiupt@knowdee.com
+ * @author qiupt@gitee.com
  * @description jackson后端string转json对象传递给前端
  * @date 2023/08/09 18:33
  **/

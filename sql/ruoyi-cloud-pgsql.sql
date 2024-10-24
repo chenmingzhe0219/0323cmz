@@ -70,7 +70,7 @@ COMMENT ON TABLE "public"."gen_table" IS '代码生成业务表';
 -- ----------------------------
 -- Records of gen_table
 -- ----------------------------
-INSERT INTO "public"."gen_table" VALUES (1848965865881374722, 'bot_llm_config', '大模型基础配置表', '', '', 'BotLlmConfig', 'crud', 'element-ui', 'com.ruoyi.system', 'system', 'llmConfig', '大模型基础配置', 'knowdee', '0', NULL, '{"parentMenuId":"1"}', 'admin', '2024-10-23 13:53:09.207', NULL, '2024-10-23 14:38:43.240655', NULL);
+INSERT INTO "public"."gen_table" VALUES (1848965865881374722, 'bot_llm_config', '大模型基础配置表', '', '', 'BotLlmConfig', 'crud', 'element-ui', 'com.ruoyi.system', 'system', 'llmConfig', '大模型基础配置', 'gitee', '0', NULL, '{"parentMenuId":"1"}', 'admin', '2024-10-23 13:53:09.207', NULL, '2024-10-23 14:38:43.240655', NULL);
 
 -- ----------------------------
 -- Table structure for gen_table_column

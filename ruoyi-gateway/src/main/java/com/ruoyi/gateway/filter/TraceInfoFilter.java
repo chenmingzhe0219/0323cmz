@@ -15,10 +15,10 @@ import reactor.core.publisher.Mono;
 import java.util.List;
 
 /**
- * Copyright (c) 2024, Knowdee
+ * Copyright (c) 2024, gitee
  * All rights reserved.
  *
- * @author qiupt@knowdee.com
+ * @author qiupt@gitee.com
  * @description
  * @date 2024/10/22 16:12
  **/

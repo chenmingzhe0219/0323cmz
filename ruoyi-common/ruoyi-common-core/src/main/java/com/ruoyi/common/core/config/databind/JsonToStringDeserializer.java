@@ -8,10 +8,10 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
 
 /**
- * Copyright (c) 2023, Knowdee
+ * Copyright (c) 2023, gitee
  * All rights reserved.
  *
- * @author qiupt@knowdee.com
+ * @author qiupt@gitee.com
  * @description jackson前端传递json对象，后端用string接收。自定义JsonDeserialize反序列化
  * @date 2023/08/09 17:07
  **/

@@ -212,7 +212,7 @@ INSERT INTO "public"."config_info" VALUES (19, 'application-dev.yml', 'DEFAULT_G
     druid:
       stat-view-servlet:
         enabled: false
-        # loginUsername: knowdee
+        # loginUsername: gitee
         # loginPassword: !@#456
     dynamic:
       druid:
@@ -284,8 +284,8 @@ springdoc:
     description: ''系统模块接口描述''
     # 作者信息
     contact:
-      name: Knowdee
-      url: https://www.knowdee.com
+      name: gitee
+      url: https://www.gitee.com
 
 
 
@@ -662,7 +662,7 @@ INSERT INTO "public"."his_config_info" VALUES (0, 5, 'application-dev.yml', 'DEF
     druid:
       stat-view-servlet:
         enabled: false
-        # loginUsername: knowdee
+        # loginUsername: gitee
         # loginPassword: !@#456
     dynamic:
       druid:
@@ -734,8 +734,8 @@ springdoc:
     description: ''系统模块接口描述''
     # 作者信息
     contact:
-      name: Knowdee
-      url: https://www.knowdee.com
+      name: gitee
+      url: https://www.gitee.com
 
 
 
@@ -821,7 +821,7 @@ INSERT INTO "public"."his_config_info" VALUES (19, 7, 'application-dev.yml', 'DE
     druid:
       stat-view-servlet:
         enabled: false
-        # loginUsername: knowdee
+        # loginUsername: gitee
         # loginPassword: !@#456
     dynamic:
       druid:
@@ -893,8 +893,8 @@ springdoc:
     description: ''系统模块接口描述''
     # 作者信息
     contact:
-      name: Knowdee
-      url: https://www.knowdee.com
+      name: gitee
+      url: https://www.gitee.com
 
 
 
@@ -965,7 +965,7 @@ INSERT INTO "public"."his_config_info" VALUES (19, 9, 'application-dev.yml', 'DE
     druid:
       stat-view-servlet:
         enabled: false
-        # loginUsername: knowdee
+        # loginUsername: gitee
         # loginPassword: !@#456
     dynamic:
       druid:
@@ -1037,8 +1037,8 @@ springdoc:
     description: ''系统模块接口描述''
     # 作者信息
     contact:
-      name: Knowdee
-      url: https://www.knowdee.com
+      name: gitee
+      url: https://www.gitee.com
 
 
 

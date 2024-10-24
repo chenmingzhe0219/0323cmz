@@ -13,10 +13,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
 /**
- * Copyright (c) 2024, Knowdee
+ * Copyright (c) 2024, gitee
  * All rights reserved.
  *
- * @author qiupt@knowdee.com
+ * @author qiupt@gitee.com
  * @description 通过网关封装request的对象中获取traceId，并放入MDC中
  * @date 2024/10/22 16:17
  **/
