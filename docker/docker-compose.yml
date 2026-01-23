@@ -1,0 +1,200 @@
+services:
+  ruoyi-nacos:
+    container_name: ruoyi-nacos
+    image: nacos/nacos-server:v2.4.3
+    environment:
+      - MODE=standalone
+      - PREFER_HOST_MODE=hostname
+      - NACOS_AUTH_ENABLE=true
+      - NACOS_AUTH_TOKEN=SecretKey012345678901234567890123456789012345678901234567890123456789
+      - NACOS_AUTH_IDENTITY_KEY=nacos
+      - NACOS_AUTH_IDENTITY_VALUE=nacos
+    volumes:
+      - ./nacos/logs/:/home/nacos/logs
+      # - ./nacos/conf/application.properties:/home/nacos/conf/application.properties
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+      - "9849:9849"
+    depends_on:
+      - ruoyi-pgsql
+
+  ruoyi-pgsql:
+    container_name: ruoyi-pgsql
+    image: postgres:17
+    # 开启特权模式，解决旧版 Docker/Linux 内核兼容性问题
+    privileged: true
+    # 解决部分 Linux 发行版下 Postgres 启动报 Operation not permitted 问题
+    security_opt:
+      - seccomp:unconfined
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=ruoyi-cloud
+    volumes:
+      - ./postgres/data/:/var/lib/postgresql/data
+      - ../ruoyi-backend/sql/ruoyi-cloud-pgsql.sql:/docker-entrypoint-initdb.d/ruoyi-cloud-pgsql.sql
+
+  ruoyi-redis:
+    container_name: ruoyi-redis
+    image: redis:7
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis/data:/data
+
+  ruoyi-auth:
+    container_name: ruoyi-auth
+    build:
+      context: ../
+      dockerfile: docker/ruoyi/auth/Dockerfile
+    ports:
+      - "9200:9200"
+    security_opt:
+      - seccomp:unconfined
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    pids_limit: 8192
+    environment:
+      - TZ=Asia/Shanghai
+      - SERVER_PORT=9200
+      - NACOS_ADDR=ruoyi-nacos:8848
+      - JAVA_TOOL_OPTIONS=-Xms128m -Xmx256m -XX:ActiveProcessorCount=1
+    depends_on:
+      - ruoyi-nacos
+      - ruoyi-redis
+
+  ruoyi-gateway:
+    container_name: ruoyi-gateway
+    build:
+      context: ../
+      dockerfile: docker/ruoyi/gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    security_opt:
+      - seccomp:unconfined
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    pids_limit: 8192
+    environment:
+      - TZ=Asia/Shanghai
+      - NACOS_ADDR=ruoyi-nacos:8848
+      - JAVA_TOOL_OPTIONS=-Xms128m -Xmx256m -XX:ActiveProcessorCount=1
+    depends_on:
+      - ruoyi-auth
+      - ruoyi-modules-system
+
+  ruoyi-modules-system:
+    container_name: ruoyi-modules-system
+    build:
+      context: ../
+      dockerfile: docker/ruoyi/modules/system/Dockerfile
+    ports:
+      - "9201:9201"
+    security_opt:
+      - seccomp:unconfined
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    pids_limit: 8192
+    environment:
+      - TZ=Asia/Shanghai
+      - SERVER_PORT=9201
+      - NACOS_ADDR=ruoyi-nacos:8848
+      - JAVA_TOOL_OPTIONS=-Xms128m -Xmx256m -XX:ActiveProcessorCount=1
+    depends_on:
+      - ruoyi-nacos
+      - ruoyi-redis
+      - ruoyi-pgsql
+
+  ruoyi-modules-gen:
+    container_name: ruoyi-modules-gen
+    build:
+      context: ../
+      dockerfile: docker/ruoyi/modules/gen/Dockerfile
+    ports:
+      - "9202:9202"
+    security_opt:
+      - seccomp:unconfined
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    pids_limit: 8192
+    environment:
+      - TZ=Asia/Shanghai
+      - SERVER_PORT=9202
+      - NACOS_ADDR=ruoyi-nacos:8848
+      - JAVA_TOOL_OPTIONS=-Xms128m -Xmx256m -XX:ActiveProcessorCount=1
+    depends_on:
+      - ruoyi-nacos
+      - ruoyi-pgsql
+
+  ruoyi-modules-job:
+    container_name: ruoyi-modules-job
+    build:
+      context: ../
+      dockerfile: docker/ruoyi/modules/job/Dockerfile
+    ports:
+      - "9203:9203"
+    security_opt:
+      - seccomp:unconfined
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    pids_limit: 8192
+    environment:
+      - TZ=Asia/Shanghai
+      - SERVER_PORT=9203
+      - NACOS_ADDR=ruoyi-nacos:8848
+      - JAVA_TOOL_OPTIONS=-Xms128m -Xmx256m -XX:ActiveProcessorCount=1
+    depends_on:
+      - ruoyi-nacos
+      - ruoyi-pgsql
+
+  ruoyi-modules-file:
+    container_name: ruoyi-modules-file
+    build:
+      context: ../
+      dockerfile: docker/ruoyi/modules/file/Dockerfile
+    ports:
+      - "9300:9300"
+    security_opt:
+      - seccomp:unconfined
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    pids_limit: 8192
+    environment:
+      - TZ=Asia/Shanghai
+      - SERVER_PORT=9300
+      - NACOS_ADDR=ruoyi-nacos:8848
+      - JAVA_TOOL_OPTIONS=-Xms128m -Xmx256m -XX:ActiveProcessorCount=1
+    depends_on:
+      - ruoyi-nacos
+      - ruoyi-pgsql
+
+  ruoyi-nginx:
+    container_name: ruoyi-nginx
+    build:
+      context: ../
+      dockerfile: docker/nginx/Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - ruoyi-gateway
