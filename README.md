@@ -31,6 +31,13 @@
 7.  拉取项目代码，并编译运行java各个模块
 8.  进入ruoyi-ui目录编译运行vue
 
+#### docker部署方式
+1. 后端-mvn build打jar包，前端npm run build打dist包。
+2. 将项目或打完的包上传至服务器（单独上传包注意修改docker配置文件里的路径）
+3. docker-compose up -d --force-recreate --no-deps ruoyi-nacos
+4. 打开8848/nacos，将ruoyi-backend/config/nacos下的yml文件在nacos中配置好
+5. docker-compose up -d 后，打开80端口页面
+
 
 #### 参与贡献
 
